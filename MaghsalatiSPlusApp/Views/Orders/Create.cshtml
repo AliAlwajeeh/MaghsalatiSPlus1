@@ -1,0 +1,85 @@
+﻿@model MaghsalatiSPlusApp.Models.CreateOrderViewModel
+@{
+    ViewData["Title"] = "إنشاء طلب جديد";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h1>@ViewData["Title"]</h1>
+        <hr />
+    </div>
+</div>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="row">
+        <!-- قسم المعلومات الأساسية -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">1. معلومات الطلب الأساسية</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="CustomerId" class="form-label">العميل</label>
+                        <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId" required>
+                            <option value="">-- اختر العميل --</option>
+                        </select>
+                        <span asp-validation-for="CustomerId" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="RecipientName" class="form-label">اسم المستلم (اختياري)</label>
+                        <input asp-for="RecipientName" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="PickupDate" class="form-label">موعد التسليم</label>
+                        <input asp-for="PickupDate" class="form-control" type="datetime-local" />
+                        <span asp-validation-for="PickupDate" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الأصناف -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">2. الأصناف</h5>
+                    <button type="button" id="addOrderItemBtn" class="btn btn-sm btn-outline-success">
+                        <i class="bi bi-plus-circle"></i> إضافة صنف
+                    </button>
+                </div>
+                <div class="card-body" id="orderItemsContainer">
+                    @for (int i = 0; i < Model.OrderItems.Count; i++)
+                    {
+                        <partial name="_OrderItemPartial" for="OrderItems[i]" view-data='new ViewDataDictionary(ViewData) { { "index", i } }' />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group mt-4 text-center">
+        <button type="submit" class="btn btn-primary btn-lg px-5">حفظ الطلب</button>
+        <a asp-action="Index" class="btn btn-secondary px-5">إلغاء</a>
+    </div>
+</form>
+
+<!-- قالب HTML مخفي للاستخدام مع JavaScript -->
+<template id="orderItemTemplate">
+    <partial name="_OrderItemPartial" model='new CreateOrderItemViewModel()' view-data='new ViewDataDictionary(ViewData) { { "index", "__prefix__" } }' />
+</template>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <!-- تحميل أيقونات Bootstrap إذا لم تكن في _Layout -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        $(document).ready(function () {
+            // ... (نفس كود JavaScript لإضافة وإزالة الأصناف الذي ناقشناه سابقًا) ...
+        });
+    </script>
+}

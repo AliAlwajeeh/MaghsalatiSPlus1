@@ -1,0 +1,14 @@
+﻿@model Order
+<!-- (عرض بيانات الطلب الأساسية) -->
+<h3>أصناف هذا الطلب</h3>
+<table class="table">
+    @foreach (var item in Model.OrderItems)
+    {
+        <tr>
+            <td><img src="@Url.Action("GetImage", "Orders", new { id = item.Id })" width="50" /></td>
+            <td>@item.ItemName</td>
+            <td>@item.Quantity</td>
+            <td>@item.Price.ToString("C")</td>
+        </tr>
+    }
+</table>

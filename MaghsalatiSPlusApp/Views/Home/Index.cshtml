@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "لوحة التحكم الرئيسية";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-controller="Orders" asp-action="Create" class="btn btn-primary">إنشاء طلب جديد</a>
+</div>
+
+<!-- (بطاقات الإحصائيات هنا) -->
+<!-- (جدول لعرض أحدث 5 طلبات) -->
+<table class="table">
+    <thead>
+        <tr>
+            <th>رقم الطلب</th>
+            <th>العميل</th>
+            <th>الحالة</th>
+            <th>الإجمالي</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model.Take(5))
+        {
+            <tr>
+                <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">#@order.Id</a></td>
+                <td>@order.Customer.Name</td>
+                <td>@order.Status</td>
+                <td>@order.TotalAmount.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

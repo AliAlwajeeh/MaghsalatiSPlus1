@@ -1,0 +1,32 @@
+﻿@model CreateOrderItemViewModel
+@{
+    // جلب الفهرس الحالي لتمييز أسماء الحقول
+    var index = ViewData["index"];
+}
+<div class="border p-3 mb-3 order-item-entry position-relative">
+    <button type="button" class="btn btn-sm btn-outline-danger position-absolute top-0 start-0 m-1 remove-item-btn" title="إزالة هذا الصنف">X</button>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>اسم الصنف</label>
+            <input name="OrderItems[@index].ItemName" class="form-control" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>الكمية</label>
+            <input name="OrderItems[@index].Quantity" type="number" value="1" class="form-control" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>الخدمة</label>
+            <select name="OrderItems[@index].Service" asp-items="Html.GetEnumSelectList<ServiceType>()" class="form-select"></select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>القسم</label>
+            <select name="OrderItems[@index].CategoryId" asp-items="ViewBag.CategoryId" class="form-select"></select>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label>الصورة</label>
+        <input name="OrderItems[@index].ImageFile" type="file" class="form-control" />
+    </div>
+</div>
